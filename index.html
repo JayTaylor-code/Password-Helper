@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Helper</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Password Helper</h1>
+
+        <div class="section">
+            <label for="password">Enter your password:</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+            >
+
+            <button id="generateHash">Generate SHA-256 Hash</button>
+        </div>
+
+        <div id="hashSection" class="section hidden">
+
+            <h2>Generated Hash</h2>
+
+            <p>
+                Your password with its salt:
+            </p>
+
+            <div id="saltedPassword" class="output"></div>
+
+            <p>
+                SHA-256 hash:
+            </p>
+
+            <div id="hash" class="output"></div>
+
+        </div>
+
+        <div id="rangeSection" class="section hidden">
+
+            <h2>Create Improved Password</h2>
+
+            <p>
+                The SHA-256 hash contains 64 characters.
+                Select a range of at least 8 characters.
+            </p>
+
+            <label for="startRange">Starting position:</label>
+
+            <input
+                type="number"
+                id="startRange"
+                min="0"
+                max="64"
+                placeholder="0"
+            >
+
+            <label for="endRange">Ending position:</label>
+
+            <input
+                type="number"
+                id="endRange"
+                min="0"
+                max="64"
+                placeholder="64"
+            >
+
+            <button id="generatePassword">
+                Generate Improved Password
+            </button>
+
+        </div>
+
+        <div id="resultSection" class="section hidden">
+
+            <h2>Improved Password</h2>
+
+            <div id="improvedPassword" class="output"></div>
+
+            <button id="copyPassword">
+                Copy Password
+            </button>
+
+        </div>
+
+        <div id="error" class="error"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
